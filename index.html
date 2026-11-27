@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>딜레마 투표</title>
+</head>
+<body>
+<p id="m" style="font:18px sans-serif;padding:24px">불러오는 중…</p>
+<script>
+/* 입구 페이지. 앱 화면과 코드는 구글 앱스 스크립트에서 받아 온다. 이 파일은 고칠 일이 거의 없다. */
+var API = 'https://script.google.com/macros/s/AKfycbzvxb6XI4srKsozGhDPMJEZmyus50to2u43DcZ-6AudD2zj-1HuZK5ljizYTUATEu2Tvg/exec';
+window.__API = API;
+var q = new URLSearchParams(location.search);
+var h = new URLSearchParams(location.hash.slice(1));
+var url = API + '?fn=page&mode=' + encodeURIComponent(q.get('mode') || '') +
+  '&key=' + encodeURIComponent(h.get('key') || q.get('key') || '') +
+  (q.get('demo') === '1' ? '&demo=1' : '');
+fetch(url, { credentials: 'omit' })
+  .then(function (r) { return r.json(); })
+  .then(function (j) {
+    if (!j || !j.html) throw new Error('empty');
+    document.open(); document.write(j.html); document.close();
+    document.title = '딜레마 투표';
+  })
+  .catch(function () {
+    var m = document.getElementById('m');
+    if (m) m.textContent = '연결하지 못했습니다. 새로고침해 주세요.';
+  });
+</script>
+</body>
+</html>
